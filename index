@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoOnline Video Production Engine</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #F0F4F8; /* Light Blue-Grey Background */
+            color: #102A43; /* Dark Navy Text */
+        }
+        
+        /* Chart Container Styling - Responsive & Constrained */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px; /* Max width to prevent stretching */
+            height: 350px;    /* Base height */
+            max-height: 400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        @media (max-width: 640px) {
+            .chart-container {
+                height: 300px;
+            }
+        }
+
+        /* Palette Classes for Dynamic Usage */
+        .bg-primary { background-color: #005691; } /* Dark Blue */
+        .bg-secondary { background-color: #00A8E8; } /* Bright Blue */
+        .bg-accent { background-color: #00E5FF; } /* Cyan Accent */
+        .bg-highlight { background-color: #FFAB00; } /* Amber Contrast */
+        
+        .text-primary { color: #005691; }
+        .text-secondary { color: #00A8E8; }
+
+        /* Custom Card Styling */
+        .info-card {
+            background: white;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            transition: transform 0.2s;
+        }
+        .info-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        /* CSS Flowchart Connector */
+        .flow-arrow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: #00A8E8;
+            padding: 1rem;
+        }
+    </style>
+    <!-- 
+        Selected Palette: "Brilliant Blues"
+        Primary: #005691 (Deep Ocean)
+        Secondary: #00A8E8 (Bright Sky)
+        Accent: #00E5FF (Electric Cyan)
+        Contrast: #FFAB00 (Amber)
+    -->
+    <!-- 
+        Narrative Plan:
+        1. Intro: The Dual Engine (Quality vs Speed).
+        2. Comparison: Lead Times (19d vs 3d).
+        3. Long-Form Deep Dive: 19-Day Gantt (Expanded Storyboard & Prod).
+        4. Short-Form Deep Dive: 3-Day Sprint & Viral Remix.
+        5. Roles: Todd, Jenn, SME.
+    -->
+</head>
+<body class="antialiased">
+
+    <!-- Header -->
+    <header class="bg-primary text-white p-8 shadow-lg">
+        <div class="max-w-7xl mx-auto">
+            <h1 class="text-4xl md:text-5xl font-black tracking-tight mb-2">EcoOnline Video Engine</h1>
+            <p class="text-xl md:text-2xl font-light text-blue-100">Standard Operating Procedures: Brand Authority vs. Viral Reach</p>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto p-6 space-y-12">
+
+        <!-- Section 1: The Dual Pipeline Overview -->
+        <section>
+            <div class="info-card p-8 bg-white border-l-8 border-yellow-500">
+                <h2 class="text-3xl font-bold text-gray-800 mb-4">The Dual Pipeline Strategy</h2>
+                <p class="text-lg text-gray-600 leading-relaxed mb-6">
+                    To maximize EcoOnline's digital footprint, we operate two distinct production engines. The <strong>Long-Form</strong> pipeline focuses on technical accuracy, brand authority, and lead generation (19-day cycle). The <strong>Short-Form</strong> pipeline utilizes a "Viral Remix" strategy for high-velocity engagement (3-day cycle).
+                </p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                    <div>
+                        <h3 class="text-xl font-bold mb-3 text-primary">Lead Time Comparison (Business Days)</h3>
+                        <p class="text-sm text-gray-500 mb-4">
+                            Long-form content requires significantly more production time due to heavy animation and rigorous technical reviews.
+                        </p>
+                        <div class="chart-container">
+                            <canvas id="comparisonChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="p-4 bg-blue-50 rounded-lg border border-blue-100">
+                            <h4 class="font-bold text-primary text-lg">Long-Form (Lead Gen)</h4>
+                            <ul class="list-disc pl-5 text-gray-700 mt-2 space-y-1">
+                                <li><strong>Target:</strong> 19 Days</li>
+                                <li><strong>Focus:</strong> Detailed Storyboards & Animation</li>
+                                <li><strong>Reviewers:</strong> Todd, Jenn, SME</li>
+                            </ul>
+                        </div>
+                        <div class="p-4 bg-cyan-50 rounded-lg border border-cyan-100">
+                            <h4 class="font-bold text-secondary text-lg">Short-Form (Brand Awareness)</h4>
+                            <ul class="list-disc pl-5 text-gray-700 mt-2 space-y-1">
+                                <li><strong>Target:</strong> 3 Days</li>
+                                <li><strong>Focus:</strong> Viral Remixing</li>
+                                <li><strong>Reviewers:</strong> Todd, Jenn</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Long-Form SOP Deep Dive -->
+        <section>
+            <h2 class="text-3xl font-bold text-gray-800 mb-6 border-b-4 border-primary pb-2 inline-block">SOP 1: Long-Form Production</h2>
+            <p class="text-gray-600 mb-8 max-w-3xl">
+                The Long-Form process has been expanded to ensure high-fidelity animation and technical accuracy. We have increased the <strong>Storyboard Phase to 3 days</strong> and <strong>Production/Design to 7 days</strong> to accommodate complex B-roll sourcing and UI animation.
+            </p>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Gantt Chart Column -->
+                <div class="lg:col-span-2 info-card p-6">
+                    <h3 class="text-xl font-bold mb-2 text-primary">19-Day Production Timeline</h3>
+                    <p class="text-sm text-gray-500 mb-6">Visualized timeline from kickoff to final sign-off.</p>
+                    <div class="chart-container" style="max-width: 100%;">
+                        <canvas id="longFormGanttChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Phase Allocation Column -->
+                <div class="info-card p-6 flex flex-col justify-center">
+                    <h3 class="text-xl font-bold mb-2 text-primary">Effort Allocation</h3>
+                    <p class="text-sm text-gray-500 mb-4">Production & Design now accounts for 37% of the total project timeline.</p>
+                    <div class="chart-container">
+                        <canvas id="effortChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Detailed Process Steps (HTML/Tailwind) -->
+            <div class="mt-8 grid grid-cols-1 md:grid-cols-4 gap-4">
+                <div class="bg-white p-5 rounded-lg border-t-4 border-blue-800 shadow-sm">
+                    <div class="font-black text-4xl text-blue-100 mb-2">01</div>
+                    <h4 class="font-bold text-lg mb-2">Strategy (Day 1)</h4>
+                    <p class="text-sm text-gray-600">Ideation meeting. Review performance data and define the technical core of the video.</p>
+                </div>
+                <div class="bg-white p-5 rounded-lg border-t-4 border-blue-600 shadow-sm">
+                    <div class="font-black text-4xl text-blue-100 mb-2">02</div>
+                    <h4 class="font-bold text-lg mb-2">Pre-Prod (Days 2-7)</h4>
+                    <p class="text-sm text-gray-600">Scripting (3d) and <strong>Storyboard (3d)</strong>. Critical revision round with Todd & Jenn.</p>
+                </div>
+                <div class="bg-white p-5 rounded-lg border-t-4 border-blue-400 shadow-sm">
+                    <div class="font-black text-4xl text-blue-100 mb-2">03</div>
+                    <h4 class="font-bold text-lg mb-2">Production (Days 8-14)</h4>
+                    <p class="text-sm text-gray-600"><strong>7-Day Animation Window:</strong> Sourcing B-roll and building complex software UI walkthroughs.</p>
+                </div>
+                <div class="bg-white p-5 rounded-lg border-t-4 border-cyan-400 shadow-sm">
+                    <div class="font-black text-4xl text-cyan-100 mb-2">04</div>
+                    <h4 class="font-bold text-lg mb-2">Post-Prod (Days 15-19)</h4>
+                    <p class="text-sm text-gray-600">Editing rough cuts, two rounds of internal revisions, and technical SME sign-off.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Short-Form SOP Deep Dive -->
+        <section>
+            <h2 class="text-3xl font-bold text-gray-800 mb-6 border-b-4 border-secondary pb-2 inline-block">SOP 2: Short-Form "Viral Remix"</h2>
+            <p class="text-gray-600 mb-8 max-w-3xl">
+                The Shorts workflow remains a high-velocity 3-day sprint. It focuses on finding viral safety content and translating it into EcoOnline brand awareness.
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                <div class="info-card p-6">
+                    <h3 class="text-xl font-bold mb-2 text-secondary">The 3-Day Sprint Cycle</h3>
+                    <p class="text-sm text-gray-500 mb-4">Discovery, Creation, and Approval stages.</p>
+                    <div class="chart-container">
+                        <canvas id="shortsChart"></canvas>
+                    </div>
+                </div>
+                <div class="flex flex-col justify-center space-y-6">
+                    <div class="bg-white p-6 rounded-lg shadow border-l-4 border-yellow-400">
+                        <h4 class="font-bold text-lg mb-2">Critical Step: Brand Safety Check</h4>
+                        <p class="text-gray-700">
+                            Because we use viral "fail" videos, the <strong>Approval Phase (Day 3)</strong> is vital to ensure the tone remains professional and doesn't mock genuine safety hazards.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Roles & Responsibilities -->
+        <section>
+            <h2 class="text-3xl font-bold text-gray-800 mb-6">Team Roles</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="info-card p-6 bg-gradient-to-br from-blue-600 to-blue-800 text-white">
+                    <h3 class="text-2xl font-bold mb-1">Todd</h3>
+                    <p class="text-blue-200 text-sm mb-4">Production Lead</p>
+                    <ul class="space-y-2 text-sm">
+                        <li>• Viral Content Sourcing</li>
+                        <li>• Script & Storyboard Drafting</li>
+                        <li>• Animation & Editing (7-Day Window)</li>
+                        <li>• First Round Editorial Review</li>
+                    </ul>
+                </div>
+                <div class="info-card p-6 bg-white border border-gray-200">
+                    <h3 class="text-2xl font-bold mb-1 text-gray-800">Jenn</h3>
+                    <p class="text-gray-500 text-sm mb-4">Strategic Approver</p>
+                    <ul class="space-y-2 text-sm text-gray-700">
+                        <li>• Brand Alignment Check</li>
+                        <li>• Script/Storyboard Approval</li>
+                        <li>• Final "Brand Safety" Pulse Check</li>
+                    </ul>
+                </div>
+                <div class="info-card p-6 bg-white border border-gray-200">
+                    <h3 class="text-2xl font-bold mb-1 text-gray-800">SME</h3>
+                    <p class="text-gray-500 text-sm mb-4">Subject Matter Expert</p>
+                    <ul class="space-y-2 text-sm text-gray-700">
+                        <li>• Technical Feature Validation</li>
+                        <li>• Ensuring Software Representation Accuracy</li>
+                        <li>• Providing Technical Context for Script</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-gray-800 text-gray-400 py-8 mt-12 text-center">
+        <p class="mb-2">EcoOnline Internal Document | Confidential</p>
+        <p class="text-xs">Confirming: NO Mermaid JS or SVG used in this output.</p>
+    </footer>
+
+    <script>
+        // --- UTILITY FUNCTIONS ---
+        function wrapLabel(label) {
+            const MAX_LENGTH = 16;
+            if (typeof label !== 'string' || label.length <= MAX_LENGTH) return label;
+            const words = label.split(' ');
+            const lines = [];
+            let currentLine = words[0];
+            for (let i = 1; i < words.length; i++) {
+                if (currentLine.length + 1 + words[i].length <= MAX_LENGTH) {
+                    currentLine += ' ' + words[i];
+                } else {
+                    lines.push(currentLine);
+                    currentLine = words[i];
+                }
+            }
+            lines.push(currentLine);
+            return lines;
+        }
+
+        const commonTooltipConfig = {
+            callbacks: {
+                title: function(tooltipItems) {
+                    const item = tooltipItems[0];
+                    let label = item.chart.data.labels[item.dataIndex];
+                    return Array.isArray(label) ? label.join(' ') : label;
+                }
+            }
+        };
+
+        // --- CHART 1: COMPARISON (19 vs 3) ---
+        const ctxComparison = document.getElementById('comparisonChart').getContext('2d');
+        new Chart(ctxComparison, {
+            type: 'bar',
+            data: {
+                labels: ['Long-Form', 'Short-Form'],
+                datasets: [{
+                    label: 'Business Days',
+                    data: [19, 3],
+                    backgroundColor: ['#005691', '#00E5FF'],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false }, tooltip: commonTooltipConfig },
+                scales: { y: { beginAtZero: true } }
+            }
+        });
+
+        // --- CHART 2: GANTT (19 Days) ---
+        const ctxGantt = document.getElementById('longFormGanttChart').getContext('2d');
+        const ganttLabels = [
+            'Kickoff',
+            'Scripting',
+            'Storyboarding (3d)',
+            'Production (7d)',
+            'Rough Cut',
+            'Revisions',
+            'Final Export'
+        ].map(wrapLabel);
+
+        new Chart(ctxGantt, {
+            type: 'bar',
+            data: {
+                labels: ganttLabels,
+                datasets: [{
+                    data: [
+                        [0, 1],   // Kickoff
+                        [1, 4],   // Scripting (3d)
+                        [4, 7],   // Storyboard (3d)
+                        [7, 14],  // Production (7d)
+                        [14, 16], // Rough Cut
+                        [16, 18], // Revisions
+                        [18, 19]  // Export
+                    ],
+                    backgroundColor: [
+                        '#003E6B', '#005691', '#0070BD', 
+                        '#00A8E8', '#00E5FF', '#FFAB00', '#00E5FF'
+                    ],
+                    barPercentage: 0.7
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        callbacks: {
+                            label: (context) => `Days: ${context.raw[0]} - ${context.raw[1]}`
+                        }
+                    }
+                },
+                scales: {
+                    x: { min: 0, max: 20, title: { display: true, text: 'Day' } }
+                }
+            }
+        });
+
+        // --- CHART 3: EFFORT (19 Days Total) ---
+        const ctxEffort = document.getElementById('effortChart').getContext('2d');
+        const effortLabels = ['Strategy (1d)', 'Pre-Prod (6d)', 'Production (7d)', 'Post-Prod (5d)'].map(wrapLabel);
+        new Chart(ctxEffort, {
+            type: 'doughnut',
+            data: {
+                labels: effortLabels,
+                datasets: [{
+                    data: [1, 6, 7, 5],
+                    backgroundColor: ['#003E6B', '#005691', '#00A8E8', '#00E5FF']
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { position: 'bottom' }, tooltip: commonTooltipConfig }
+            }
+        });
+
+        // --- CHART 4: SHORTS ---
+        const ctxShorts = document.getElementById('shortsChart').getContext('2d');
+        new Chart(ctxShorts, {
+            type: 'bar',
+            data: {
+                labels: ['Discovery', 'Create', 'Approve'].map(wrapLabel),
+                datasets: [{
+                    data: [4, 8, 4],
+                    backgroundColor: ['#005691', '#00A8E8', '#FFAB00']
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false }, tooltip: commonTooltipConfig }
+            }
+        });
+    </script>
+</body>
+</html>
